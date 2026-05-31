@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>English Zone Academy</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-dark: #0f172a;
+            --secondary-dark: #1e293b;
+            --accent-blue: #2563eb;
+            --accent-glow: #3b82f6;
+            --bg-light: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+            --success: #10b981;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            -webkit-tap-highlight-color: transparent; /* Optimizing touch for mobile */
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-main);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* Mobile Optimized Header */
+        header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, var(--secondary-dark) 100%);
+            color: white;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.75rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            text-align: center;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .brand i {
+            font-size: 1.6rem;
+            color: var(--accent-glow);
+            text-shadow: 0 0 12px rgba(59, 130, 246, 0.6);
+        }
+
+        .brand-text h1 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .brand-text span {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            display: block;
+            letter-spacing: 0.5px;
+        }
+
+        .admin-trigger-btn {
+            background: rgba(255, 255, 255, 0.08);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 0.5rem 1rem;
+            border-radius: 20px; /* Rounded pill style for mobile */
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 0.85rem;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            width: 85%;
+            justify-content: center;
+            transition: all 0.2s ease;
+        }
+
+        .admin-trigger-btn:active {
+            background: var(--accent-blue);
+            transform: scale(0.98);
+        }
+
+        /* Mobile Layout Framework Flow (Single Column Stack) */
+        .main-wrapper {
+            width: 100%;
+            margin: 0 auto;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            flex: 1;
+        }
+
+        /* Resource Content Layout */
+        .section-headline {
+            font-size: 1.15rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.4rem;
+        }
+
+        .section-headline i {
+            color: var(--accent-blue);
+        }
+
+        .resource-layout-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Mobile Touch-Friendly Cards */
+        .media-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            border: 1px solid var(--border-color);
+            padding: 1.25rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            position: relative;
+        }
+
+        .media-card h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        /* Native HTML5 Mobile Audio Tuning */
+        audio {
+            width: 100%;
+            height: 44px; /* Slightly taller for thick fingers tactile target */
+            outline: none;
+        }
+
+        /* Native Mobile Video Framework */
+        .video-canvas {
+            width: 100%;
+            height: 200px;
+            border-radius: 8px;
+            border: none;
+            background: #000;
+        }
+
+        /* Mobile Document Touch Anchors */
+        .pdf-action-anchor {
+            background-color: var(--bg-light);
+            color: var(--primary-dark);
+            text-decoration: none;
+            padding: 0.85rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            border: 1px solid var(--border-color);
+            min-height: 44px; /* Touch target size rule compliance */
+        }
+
+        /* Mobile Integrated Knowledge Vault Layout */
+        .knowledge-vault {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.25rem;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
+            margin-top: 1rem;
+        }
+
+        .vault-header {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            font-size: 1.15rem;
+            color: var(--primary-dark);
+            margin-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 0.5rem;
+        }
+
+        .vault-header i {
+            color: #eab308;
+        }
+
+        .vault-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .vault-item {
+            background: var(--bg-light);
+            border-left: 4px solid var(--accent-blue);
+            padding: 0.85rem;
+            border-radius: 0 8px 8px 0;
+        }
+
+        .vault-item h5 {
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+            color: var(--primary-dark);
+        }
+
+        .vault-item p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Mobile Native Modals (Bottom Sheet Style representation) */
+        .overlay-layer {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(4px);
+            justify-content: center;
+            align-items: flex-end; /* Slides up from the bottom on mobile devices */
+            z-index: 1000;
+        }
+
+        .overlay-window {
+            background: var(--card-bg);
+            padding: 2rem 1.25rem 2.5rem 1.25rem;
+            border-radius: 20px 20px 0 0;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            box-shadow: 0 -10px 25px rgba(0, 0, 0, 0.2);
+            position: relative;
+        }
+
+        .dismiss-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1.25rem;
+            font-size: 1.75rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            padding: 0.25rem;
+        }
+
+        .form-element-block {
+            margin-bottom: 1rem;
+        }
+
+        .form-element-block label {
+            display: block;
+            margin-bottom: 0.4rem;
+            font-weight: 600;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .form-element-block input, .form-element-block select, .form-element-block textarea {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            outline: none;
+            font-size: 0.95rem;
+            background-color: var(--bg-light);
+        }
+
+        /* Tactile Drag/Drop Upload UI Box */
+        .file-upload-wrapper {
+            position: relative;
+            border: 2px dashed var(--border-color);
+            padding: 1.5rem 1rem;
+            border-radius: 8px;
+            text-align: center;
+            background: var(--bg-light);
+        }
+
+        .file-upload-wrapper input[type="file"] {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0;
+        }
+
+        .file-upload-wrapper i {
+            font-size: 2.2rem;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+        }
+
+        .progress-container {
+            display: none;
+            margin: 1rem 0;
+            background: #e2e8f0;
+            border-radius: 6px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            width: 0%;
+            height: 8px;
+            background: var(--success);
+        }
+
+        .progress-text {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: 0.2rem;
+            display: none;
+        }
+
+        .commit-btn {
+            width: 100%;
+            background-color: var(--accent-blue);
+            color: white;
+            border: none;
+            padding: 0.85rem;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            min-height: 44px;
+        }
+
+        .empty-placeholder {
+            text-align: center;
+            padding: 2rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            border: 1px dashed var(--border-color);
+            border-radius: 12px;
+            background: white;
+        }
+
+        /* Footer Architecture */
+        footer {
+            background: var(--primary-dark);
+            color: #94a3b8;
+            padding: 1.5rem 1rem;
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.05);
+            text-align: center;
+        }
+
+        .footer-container {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            align-items: center;
+        }
+
+        .signature-module {
+            text-align: center;
+        }
+
+        .signature-module .designer-tag {
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: white;
+            letter-spacing: 0.5px;
+        }
+
+        .signature-module .contact-tag {
+            font-size: 0.75rem;
+            color: var(--accent-glow);
+            font-family: monospace;
+            display: block;
+            margin-top: 0.15rem;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="brand">
+            <i class="fa-solid fa-gem"></i>
+            <div class="brand-text">
+                <h1>English Zone Academy</h1>
+                <span>Advanced Educational Platform</span>
+            </div>
+        </div>
+        <button class="admin-trigger-btn" onclick="verifyAdminCredentials()">
+            <i class="fa-solid fa-shield-halved"></i> Admin Control
+        </button>
+    </header>
+
+    <div class="main-wrapper">
+        
+        <main>
+            <h3 class="section-headline"><i class="fa-solid fa-volume-high"></i> Audio Lectures & Records</h3>
+            <div class="resource-layout-grid" id="audio-deck"></div>
+
+            <h3 class="section-headline"><i class="fa-solid fa-book-bookmark"></i> Textbooks & PDF Documents</h3>
+            <div class="resource-layout-grid" id="book-deck"></div>
+
+            <h3 class="section-headline"><i class="fa-solid fa-clapperboard"></i> Video Tutorials</h3>
+            <div class="resource-layout-grid" id="video-deck"></div>
+        </main>
+
+        <aside class="knowledge-vault">
+            <div class="vault-header">
+                <i class="fa-solid fa-vault"></i> Knowledge Vault
+            </div>
+            <div class="vault-list" id="vault-stream">
+                </div>
+        </aside>
+    </div>
+
+    <div class="overlay-layer" id="adminControlOverlay">
+        <div class="overlay-window">
+            <span class="dismiss-btn" onclick="toggleAdminModal(false)">&times;</span>
+            <h3 style="margin-bottom: 1.25rem; font-weight: 700; color: var(--primary-dark);">Publish Resource</h3>
+            
+            <form id="resourcePublishForm" onsubmit="processFormSubmission(event)">
+                <div class="form-element-block">
+                    <label>Resource Stream Classification</label>
+                    <select id="resourceClassification" onchange="adjustFormInputsForType(this.value)" required>
+                        <option value="audio">Audio Record / Podcast</option>
+                        <option value="book">PDF Document / Book</option>
+                        <option value="video">Video Course File / URL</option>
+                        <option value="vault">Knowledge Vault Note</option>
+                    </select>
+                </div>
+
+                <div class="form-element-block" id="titleInputBlock" style="display: none;">
+                    <label>Resource Title</label>
+                    <input type="text" id="resourceTitle" placeholder="Enter clean descriptive title...">
+                </div>
+
+                <div class="form-element-block" id="vaultBodyBlock" style="display: none;">
+                    <label>Information Body Text</label>
+                    <textarea id="vaultBodyText" rows="4" placeholder="Type data, facts or grammar formulas here..."></textarea>
+                </div>
+
+                <div class="form-element-block" id="sourceSelectorBlock">
+                    <label>Resource Source Strategy</label>
+                    <select id="sourceStrategy" onchange="toggleSourceInputFields(this.value)">
+                        <option value="local">Upload Local File(s) From This Device</option>
+                        <option value="remote">Link URL (Google Drive / YouTube)</option>
+                    </select>
+                </div>
+
+                <div class="form-element-block" id="remoteUrlInputBlock" style="display: none;">
+                    <label>Resource Link Link URL</label>
+                    <input type="url" id="resourceRemoteUrl" placeholder="https://drive.google.com/...">
+                </div>
+
+                <div class="form-element-block" id="localFileInputBlock">
+                    <label>Choose File(s)</label>
+                    <div class="file-upload-wrapper">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                        <p id="fileUploadStatusText">Tap to select files from device</p>
+                        <input type="file" id="resourceLocalFile" multiple onchange="updateFileInterfaceStatus(this)">
+                    </div>
+                </div>
+
+                <div class="progress-container" id="uploadProgressContainer">
+                    <div class="progress-bar" id="uploadProgressBar"></div>
+                </div>
+                <div class="progress-text" id="uploadProgressText">Processing: 0 / 0</div>
+
+                <button type="submit" class="commit-btn" id="submitFormBtn">Execute & Publish</button>
+            </form>
+        </div>
+    </div>
+
+    <footer>
+        <div class="footer-container">
+            <div>
+                <p style="font-weight: 700; color: white;">English Zone Academy &copy; 2026</p>
+                <p style="font-size: 0.75rem; margin-top: 0.2rem;">Secure Mobile Educational Engine</p>
+            </div>
+            <div class="signature-module">
+                <span class="designer-tag">Designed By Ahmed Ehab</span>
+                <span class="contact-tag">01028371799</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const CORE_CRYPTOGRAPHIC_PHRASE = "EZ_Academy#SecureSystem_2026!MasterAccess";
+
+        let resourceRegistry = [];
+        let knowledgeVaultRegistry = [];
+        
+        let databaseEngineInstance;
+        const DB_NAME = "EnglishZoneAcademyMobileDB";
+        const DB_VERSION = 1;
+
+        document.addEventListener("DOMContentLoaded", () => {
+            initializeIndexedDatabase();
+        });
+
+        function initializeIndexedDatabase() {
+            const request = indexedDB.open(DB_NAME, DB_VERSION);
+            
+            request.onupgradeneeded = (event) => {
+                const db = event.target.result;
+                if (!db.objectStoreNames.contains("resources")) {
+                    db.createObjectStore("resources", { keyPath: "id" });
+                }
+                if (!db.objectStoreNames.contains("vault")) {
+                    db.createObjectStore("vault", { keyPath: "id" });
+                }
+            };
+
+            request.onsuccess = (event) => {
+                databaseEngineInstance = event.target.result;
+                fetchDatabaseRegistryRecords();
+            };
+
+            request.onerror = () => {
+                loadFallbackLocalStorage();
+            };
+        }
+
+        function verifyAdminCredentials() {
+            const tokenResponse = prompt("Provide Administrative Crypto Key String:");
+            if (tokenResponse === null) return;
+
+            if (tokenResponse === CORE_CRYPTOGRAPHIC_PHRASE) {
+                toggleAdminModal(true);
+            } else {
+                alert("Cryptographic Key Mismatch.");
+            }
+        }
+
+        function toggleAdminModal(displayState) {
+            document.getElementById("adminControlOverlay").style.display = displayState ? "flex" : "none";
+        }
+
+        function adjustFormInputsForType(selectedType) {
+            const sourceSelectorBlock = document.getElementById("sourceSelectorBlock");
+            const remoteUrlInputBlock = document.getElementById("remoteUrlInputBlock");
+            const localFileInputBlock = document.getElementById("localFileInputBlock");
+            const vaultBodyBlock = document.getElementById("vaultBodyBlock");
+            const titleInputBlock = document.getElementById("titleInputBlock");
+            const strategySelector = document.getElementById("sourceStrategy");
+
+            if (selectedType === "vault") {
+                sourceSelectorBlock.style.display = "none";
+                remoteUrlInputBlock.style.display = "none";
+                localFileInputBlock.style.display = "none";
+                vaultBodyBlock.style.display = "block";
+                titleInputBlock.style.display = "block";
+            } else {
+                sourceSelectorBlock.style.display = "block";
+                vaultBodyBlock.style.display = "none";
+                toggleSourceInputFields(strategySelector.value);
+            }
+        }
+
+        function toggleSourceInputFields(selectedStrategy) {
+            const type = document.getElementById("resourceClassification").value;
+            if (type === "vault") return;
+
+            const remoteBlock = document.getElementById("remoteUrlInputBlock");
+            const localBlock = document.getElementById("localFileInputBlock");
+            const titleBlock = document.getElementById("titleInputBlock");
+
+            if (selectedStrategy === "local") {
+                localBlock.style.display = "block";
+                remoteBlock.style.display = "none";
+                titleBlock.style.display = "none";
+            } else {
+                localBlock.style.display = "none";
+                remoteBlock.style.display = "block";
+                titleBlock.style.display = "block";
+            }
+        }
+
+        function updateFileInterfaceStatus(inputElement) {
+            const textElement = document.getElementById("fileUploadStatusText");
+            const count = inputElement.files.length;
+            if (count > 0) {
+                textElement.innerText = `Selected ${count} file(s). Ready!`;
+                textElement.style.color = "var(--success)";
+            } else {
+                textElement.innerText = "Tap to select files from device";
+                textElement.style.color = "var(--text-muted)";
+            }
+        }
+
+        async function processFormSubmission(event) {
+            event.preventDefault();
+
+            const type = document.getElementById("resourceClassification").value;
+            const submitBtn = document.getElementById("submitFormBtn");
+
+            if (type === "vault") {
+                const title = document.getElementById("resourceTitle").value;
+                const textBody = document.getElementById("vaultBodyText").value;
+                const timestampKey = Date.now();
+                const newVaultItem = { id: timestampKey, title: title, text: textBody };
+                await writeRecordToStoreAsync("vault", newVaultItem);
+                finalizeDataPipelineAddition();
+                return;
+            }
+
+            const strategy = document.getElementById("sourceStrategy").value;
+
+            if (strategy === "remote") {
+                const title = document.getElementById("resourceTitle").value || "Untitled Link";
+                const urlValue = document.getElementById("resourceRemoteUrl").value;
+                const timestampKey = Date.now();
+                const newRemoteItem = { id: timestampKey, type: type, title: title, isLocal: false, content: urlValue };
+                await writeRecordToStoreAsync("resources", newRemoteItem);
+                finalizeDataPipelineAddition();
+            } else {
+                const fileInput = document.getElementById("resourceLocalFile");
+                const files = fileInput.files;
+                if (files.length === 0) {
+                    alert("Please choose at least one valid file.");
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                submitBtn.innerText = "Processing Queue...";
+                
+                const progressContainer = document.getElementById("uploadProgressContainer");
+                const progressBar = document.getElementById("uploadProgressBar");
+                const progressText = document.getElementById("uploadProgressText");
+
+                progressContainer.style.display = "block";
+                progressText.style.display = "block";
+
+                let completedCount = 0;
+                const totalFiles = files.length;
+
+                for (let i = 0; i < totalFiles; i++) {
+                    const currentFile = files[i];
+                    const cleanTitleFromFileName = currentFile.name.substring(0, currentFile.name.lastIndexOf('.')) || currentFile.name;
+
+                    try {
+                        const base64BufferResult = await readBlobFileAsDataURLAsync(currentFile);
+                        const uniqueTimestampKey = Date.now() + i;
+                        
+                        const newLocalItem = {
+                            id: uniqueTimestampKey,
+                            type: type,
+                            title: cleanTitleFromFileName,
+                            isLocal: true,
+                            content: base64BufferResult,
+                            fileName: currentFile.name,
+                            mimeType: currentFile.type
+                        };
+
+                        await writeRecordToStoreAsync("resources", newLocalItem);
+                    } catch (err) {
+                        console.error(err);
+                    }
+
+                    completedCount++;
+                    progressBar.style.width = ((completedCount / totalFiles) * 100) + "%";
+                    progressText.innerText = `Processing: ${completedCount} / ${totalFiles}`;
+                }
+
+                submitBtn.disabled = false;
+                submitBtn.innerText = "Execute & Publish";
+                progressContainer.style.display = "none";
+                progressText.style.display = "none";
+
+                finalizeDataPipelineAddition();
+            }
+        }
+
+        function readBlobFileAsDataURLAsync(fileObject) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = (e) => resolve(e.target.result);
+                reader.onerror = (err) => reject(err);
+                reader.readAsDataURL(fileObject);
+            });
+        }
+
+        function writeRecordToStoreAsync(storeName, dataObject) {
+            return new Promise((resolve) => {
+                if (databaseEngineInstance) {
+                    const transaction = databaseEngineInstance.transaction([storeName], "readwrite");
+                    const store = transaction.objectStore(storeName);
+                    const query = store.put(dataObject);
+                    query.onsuccess = () => resolve(true);
+                    query.onerror = () => resolve(false);
+                } else {
+                    if (storeName === "resources") {
+                        resourceRegistry.push(dataObject);
+                        localStorage.setItem("ez_mobile_res", JSON.stringify(resourceRegistry));
+                    } else {
+                        knowledgeVaultRegistry.push(dataObject);
+                        localStorage.setItem("ez_mobile_vlt", JSON.stringify(knowledgeVaultRegistry));
+                    }
+                    resolve(true);
+                }
+            });
+        }
+
+        function finalizeDataPipelineAddition() {
+            document.getElementById("resourcePublishForm").reset();
+            document.getElementById("fileUploadStatusText").innerText = "Tap to select files from device";
+            document.getElementById("fileUploadStatusText").style.color = "var(--text-muted)";
+            document.getElementById("titleInputBlock").style.display = "none"; 
+            toggleAdminModal(false);
+            fetchDatabaseRegistryRecords();
+            alert("Content updated successfully on your smartphone database.");
+        }
+
+        function fetchDatabaseRegistryRecords() {
+            if (databaseEngineInstance) {
+                const txRes = databaseEngineInstance.transaction("resources", "readonly");
+                const storeRes = txRes.objectStore("resources");
+                const getAllRes = storeRes.getAll();
+                
+                getAllRes.onsuccess = () => {
+                    resourceRegistry = getAllRes.result;
+                    
+                    const txVault = databaseEngineInstance.transaction("vault", "readonly");
+                    const storeVault = txVault.objectStore("vault");
+                    const getAllVault = storeVault.getAll();
+                    
+                    getAllVault.onsuccess = () => {
+                        knowledgeVaultRegistry = getAllVault.result;
+                        renderDashboardViews();
+                    };
+                };
+            } else {
+                loadFallbackLocalStorage();
+                renderDashboardViews();
+            }
+        }
+
+        function loadFallbackLocalStorage() {
+            resourceRegistry = JSON.parse(localStorage.getItem("ez_mobile_res")) || [];
+            knowledgeVaultRegistry = JSON.parse(localStorage.getItem("ez_mobile_vlt")) || [];
+        }
+
+        function renderDashboardViews() {
+            const audioDeck = document.getElementById("audio-deck");
+            const bookDeck = document.getElementById("book-deck");
+            const videoDeck = document.getElementById("video-deck");
+            const vaultStream = document.getElementById("vault-stream");
+
+            audioDeck.innerHTML = "";
+            bookDeck.innerHTML = "";
+            videoDeck.innerHTML = "";
+            vaultStream.innerHTML = "";
+
+            const audioItems = resourceRegistry.filter(item => item.type === "audio");
+            if (audioItems.length === 0) {
+                audioDeck.innerHTML = `<div class="empty-placeholder">No audio records assigned yet.</div>`;
+            } else {
+                audioItems.forEach(item => {
+                    const card = document.createElement("div");
+                    card.className = "media-card";
+                    card.innerHTML = `<h4>${item.title}</h4><audio controls src="${item.content}"></audio>`;
+                    audioDeck.appendChild(card);
+                });
+            }
+
+            const bookItems = resourceRegistry.filter(item => item.type === "book");
+            if (bookItems.length === 0) {
+                bookDeck.innerHTML = `<div class="empty-placeholder">No digital books assigned yet.</div>`;
+            } else {
+                bookItems.forEach(item => {
+                    const card = document.createElement("div");
+                    card.className = "media-card";
+                    card.innerHTML = `
+                        <h4>${item.title}</h4>
+                        <a href="${item.content}" target="_blank" class="pdf-action-anchor" download="${item.fileName || 'document.pdf'}">
+                            <i class="fa-solid fa-file-pdf" style="color:#ef4444;"></i> Open PDF Document
+                        </a>
+                    `;
+                    bookDeck.appendChild(card);
+                });
+            }
+
+            const videoItems = resourceRegistry.filter(item => item.type === "video");
+            if (videoItems.length === 0) {
+                videoDeck.innerHTML = `<div class="empty-placeholder">No video tutorials assigned yet.</div>`;
+            } else {
+                videoItems.forEach(item => {
+                    const card = document.createElement("div");
+                    card.className = "media-card";
+                    let playableElement = item.isLocal ? 
+                        `<video class="video-canvas" controls src="${item.content}"></video>` : 
+                        `<iframe class="video-canvas" src="${parseNetworkVideoSyntax(item.content)}" allowfullscreen></iframe>`;
+
+                    card.innerHTML = `<h4>${item.title}</h4>${playableElement}`;
+                    videoDeck.appendChild(card);
+                });
+            }
+
+            if (knowledgeVaultRegistry.length === 0) {
+                vaultStream.innerHTML = `<p style="color:var(--text-muted); font-size:0.8rem; text-align:center;">The vault is empty.</p>`;
+            } else {
+                knowledgeVaultRegistry.forEach(item => {
+                    const block = document.createElement("div");
+                    block.className = "vault-item";
+                    block.innerHTML = `<h5>${item.title}</h5><p>${item.text}</p>`;
+                    vaultStream.appendChild(block);
+                });
+            }
+        }
+
+        function parseNetworkVideoSyntax(url) {
+            if (url.includes("youtube.com/watch?v=")) return url.replace("watch?v=", "embed/");
+            if (url.includes("youtu.be/")) return url.replace("youtu.be/", "youtube.com/embed/");
+            return url;
+        }
+    </script>
+</body>
+</html>
